@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Brooks Minus One for Arc-Transitive Graphs}
+\author{Luc Gillibert, Claude Opus 5.5}
+\date{29/11/2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+All graphs are finite and simple. A graph is \emph{arc-transitive} if
+its automorphism group acts transitively on its arcs, the ordered pairs
+of adjacent vertices. A connected arc-transitive graph is regular; we
+call its degree $d$ the \emph{valency}. Brooks' theorem says that a
+connected graph of maximum degree $d\ge3$ has chromatic number
+$\chi\le d$, unless it is $K_{d+1}$. Borodin and Kostochka conjectured
+one colour less for $d\ge9$ when $G$ contains no $K_d$~\cite{BK}. For
+arc-transitive graphs the clique condition is automatic
+(Lemma~\ref{lem:clique}), and symmetry seems to save the extra colour
+for every valency from $4$ on, with only two sporadic exceptions.
+
+\begin{conjecture}[Brooks minus one]
+Let $G$ be a connected arc-transitive graph of valency $d\ge4$. Then
+\[
+  \boxed{\chi(G)\le d-1,}
+\]
+unless $G$ is the complete graph $K_{d+1}$, the line graph $L(P)$ of the
+Petersen graph, or the circulant graph $C_{13}(1,5)$.
+\end{conjecture}
+
+Equivalently, for $d=4$: \emph{every connected arc-transitive graph of
+valency~$4$ is $3$-colourable, except $K_5$, $L(P)$ and
+$C_{13}(1,5)$.}
+
+\paragraph{The exceptions.}
+The colourings of $L(P)$ are the edge colourings of $P$, and $P$ is not
+$3$-edge-colourable, so $\chi(L(P))=4$; $L(P)$ is arc-transitive
+because $P$ is $3$-arc-transitive. The circulant $C_{13}(1,5)$ has
+vertex set $\Z/13$ and $x\sim x\pm1,\,x\pm5$. Since $5^2\equiv-1
+\pmod{13}$, the map $x\mapsto5x$ permutes the jumps cyclically,
+$1\mapsto5\mapsto-1\mapsto-5$, and with the translations it makes the
+graph arc-transitive. Its independence number is $4$, so
+$\chi\ge13/4>3$; it is the graph of the toroidal map $\{4,4\}_{2,3}$.
+The two exceptions fail for different reasons: $L(P)$ has $\alpha=5=n/3$,
+so counting allows three colours and the obstruction is global, while
+$C_{13}(1,5)$ has $n=3\alpha+1$ and simply too few vertices in each
+colour class.
+
+\paragraph{The hypotheses are needed.}
+Valency $4$ is the right start: every non-bipartite cubic graph has
+$\chi=3$. Vertex-transitivity is not enough: the circulant
+$C_n(1,2)$, with $n\ge7$ not divisible by $3$, has valency $4$,
+$\alpha=\lfloor n/3\rfloor$ and hence $\chi=4$; the lexicographic
+products $C_5[K_2]$ and $C_5[K_3]$ have maximum degree $5$ and $8$ and
+$\chi=5$ and $8$. None of them is edge-transitive: in $C_n(1,2)$ the
+edges of length~$1$ lie in two triangles and those of length~$2$ in one.
+
+\begin{lemma}\label{lem:clique}
+Let $G$ be a connected arc-transitive graph of valency $d$, other than
+$K_{d+1}$. Then $\omega(G)\le d/2+1$.
+\end{lemma}
+
+\begin{proof}
+The stabiliser of a vertex $v$ acts transitively on $N(v)$ and preserves
+the \emph{local graph} $\Lambda=G[N(v)]$, so $\Lambda$ is
+vertex-transitive. If $\Lambda=K_d$ for every $v$, then $G=K_{d+1}$ by
+connectedness. Otherwise $\alpha(\Lambda)\ge2$, and the clique--coclique
+bound $\alpha\,\omega\le|V|$ for vertex-transitive graphs gives
+$\omega(\Lambda)\le d/2$. A maximum clique through $v$ is $v$ together
+with a clique of $\Lambda$.
+\end{proof}
+
+\begin{theorem}
+The conjecture holds for $d\ge13$.
+\end{theorem}
+
+\begin{proof}
+Cranston and Rabern proved that every graph with maximum degree
+$\Delta\ge13$ and $\omega\le\Delta-4$ satisfies $\chi\le\Delta-1$
+\cite{CR1}. By Lemma~\ref{lem:clique}, $\omega(G)\le d/2+1\le d-4$ when
+$G\ne K_{d+1}$ and $d\ge10$.
+\end{proof}
+
+So the conjecture is about the valencies $4\le d\le12$. For
+vertex-transitive graphs, Cranston and Rabern also proved the
+Borodin--Kostochka bound for $\Delta\ge13$ and conjectured
+$\chi\le\max\{\omega,\lceil(5\Delta+3)/6\rceil\}$ \cite{CR2}; with
+Lemma~\ref{lem:clique}, that conjecture would cover $d\ge9$. For small
+$d$ the bound fails for vertex-transitive graphs (the examples above
+have $d=4$, $5$ and $8$), so a proof must use arc-transitivity.
+
+\paragraph{Valency 4.}
+The local graph of a tetravalent arc-transitive graph is one of the
+four vertex-transitive graphs on four vertices.
+
+\begin{proposition}\label{prop:four}
+A connected arc-transitive graph of valency $4$ is $K_5$, the octahedron
+$K_{2,2,2}$, the line graph $L(H)$ of a $2$-arc-transitive cubic graph
+$H$, or triangle-free. Hence the case $d=4$ of the conjecture is
+equivalent to the two statements:
+\begin{itemize}\itemsep0pt
+\item[(a)] the Petersen graph is the only $2$-arc-transitive cubic graph
+  that is not $3$-edge-colourable;
+\item[(b)] $C_{13}(1,5)$ is the only triangle-free arc-transitive graph
+  of valency~$4$ that is not $3$-colourable.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+The local graph $\Lambda$ is $\overline{K_4}$, $2K_2$, $C_4$ or $K_4$.
+If $\Lambda=K_4$ then $G=K_5$, and the only connected locally-$C_4$
+graph is the octahedron. If $\Lambda=2K_2$, every vertex lies in exactly
+two triangles and every edge in exactly one. Let $H$ have the triangles
+of $G$ as vertices and one edge for each vertex of $G$, joining the two
+triangles through it. Then $H$ is a simple cubic graph and $G=L(H)$.
+The arcs of $L(H)$ are the $2$-arcs of $H$, and $\operatorname{Aut}L(H)
+=\operatorname{Aut}H$ by Whitney's theorem ($H\ne K_4$, since
+$L(K_4)$ is the octahedron), so $H$ is $2$-arc-transitive; conversely
+$L(H)$ is arc-transitive whenever $H$ is $2$-arc-transitive. Finally
+$\chi(L(H))=\chi'(H)$, and $K_5$ and the octahedron are not
+counterexamples.
+\end{proof}
+
+Statement (a) is the $2$-arc-transitive case of an old question: the
+Petersen graph is the only known vertex-transitive cubic graph that is
+not $3$-edge-colourable, and whether a Cayley graph can be a snark is
+open~\cite{NS}. Statement (b) is, as far as we know, new. For circulants
+it is a theorem: Heuberger determined the chromatic number of every
+circulant $C_n(a,b)$ of valency~$4$, and such a circulant is
+$3$-colourable unless it is $C_{13}(1,5)$ or contains a diamond lanyard,
+a chain of copies of $K_4$ minus an edge~\cite{H,CK}. Two triangles
+sharing an edge force $\Lambda=C_4$ or $K_4$, so in an arc-transitive
+graph they only occur in the octahedron and $K_5$. Thus the conjecture
+holds for circulants of valency~$4$; this is how $C_{13}(1,5)$ appears.
+See~\cite{CK,KL} for Cayley graphs of other abelian groups of small
+rank.
+
+\paragraph{Computational evidence.}
+For every graph we either found a proper $(d-1)$-colouring or proved by
+exhaustive search that none exists. Arc-transitivity came from the
+construction or was decided by an automorphism search. Graphs were
+compared by an isomorphism invariant, and the graphs with $\chi\ge d$
+were identified by an isomorphism test. We tested:
+\begin{itemize}\itemsep0pt
+\item named graphs: complete graphs, Kneser and odd graphs, Johnson and
+  Hamming graphs, folded and halved cubes, Paley graphs, complete
+  multipartite graphs, the icosahedron, the Shrikhande and
+  Hoffman--Singleton graphs, and the line graphs of nine cubic
+  arc-transitive graphs from $K_4$ to the Coxeter graph and the Tutte
+  $8$-cage;
+\item Cayley graphs: every connection set of size $d$ up to
+  conjugation, or a sample of $40{,}000$ sets, on $1{,}490$ groups of
+  order at most $200$ for $d\le4$ (cyclic, abelian, dihedral, dicyclic,
+  metacyclic, affine, wreath, matrix and product groups), and on smaller
+  groups for $5\le d\le8$: $838$ arc-transitive and $86$
+  half-arc-transitive graphs;
+\item orbital graphs of $139$ transitive permutation groups, among them
+  $\mathrm{PSL}(2,q)$, $\mathrm{PGL}(2,q)$, $\mathrm{P\Sigma L}(2,q)$
+  and $\mathrm{P\Gamma L}(2,q)$ for $q\le49$, $S_n$ and $A_n$ for
+  $n\le8$, $\mathrm{PSL}(3,3)$, $\mathrm{PSL}(3,4)$,
+  $\mathrm{PSL}(4,2)$, $\mathrm{PSp}(4,3)$, $M_{11}$, $M_{12}$, affine
+  groups and wreath products, acting on the cosets of cyclic, Klein four
+  and random small subgroups of index at most $2500$: $5{,}564$
+  arc-transitive graphs in the larger of two runs, with $d\le12$.
+\end{itemize}
+In valency $4$ the two searches gave $618$ and $819$ arc-transitive
+graphs, with at most $2{,}500$ vertices. The only graphs with $\chi\ge d$
+were $K_{d+1}$, $L(P)$ and $C_{13}(1,5)$, and the only cubic
+arc-transitive graph that is not $3$-edge-colourable was the Petersen
+graph. None of the more than $1{,}500$ half-arc-transitive graphs (vertex-
+and edge-transitive but not arc-transitive) needs $d$ colours either,
+so the conjecture may hold for all vertex- and edge-transitive graphs.
+
+The bound $d-1$ is attained for $d=5$ by the icosahedron, the Clebsch
+graph, the Sylvester graph on $36$ vertices and a Cayley graph of
+$\Z/4\wr\Z/2$ on $32$ vertices with the girth and distance distribution
+of the Wells graph, and for $d=6$ by the complement of the
+Petersen graph and by $C_{13}(1,3,9)$, $C_{19}(1,7,8)$ and
+$C_{37}(1,10,11)$, the graphs of the toroidal triangulations
+$\{3,6\}_{3,1}$, $\{3,6\}_{3,2}$ and $\{3,6\}_{4,3}$. We found no graph
+with $\chi=d-1$ for $7\le d\le12$. We have not checked the census of
+tetravalent arc-transitive graphs on up to $640$ vertices of
+Poto\v{c}nik, Spiga and Verret, which is the natural next test.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{BK} O.~V.~Borodin, A.~V.~Kostochka, On an upper bound of a
+  graph's chromatic number, depending on the graph's degree and density,
+  \emph{J. Combin. Theory Ser. B} 23 (1977) 247--250.
+\bibitem{CK} J.~Cervantes, M.~Krebs, Chromatic numbers of Cayley graphs
+  of abelian groups: cases of small dimension and rank, arXiv:2303.06272.
+\bibitem{CR1} D.~W.~Cranston, L.~Rabern, Graphs with $\chi=\Delta$ have
+  big cliques, \emph{SIAM J. Discrete Math.} 29 (2015) 1792--1814.
+\bibitem{CR2} D.~W.~Cranston, L.~Rabern, A note on coloring
+  vertex-transitive graphs, \emph{Electron. J. Combin.} 22(2) (2015)
+  \#P2.1.
+\bibitem{H} C.~Heuberger, On planarity and colorability of circulant
+  graphs, \emph{Discrete Math.} 268 (2003) 153--169.
+\bibitem{KL} M.~Krebs, J.~Leyva, Chromatic numbers of rank-two Abelian
+  Cayley graphs, arXiv:2511.03028.
+\bibitem{NS} R.~Nedela, M.~\v{S}koviera, Cayley snarks and almost simple
+  groups, \emph{Combinatorica} 21 (2001) 583--590.
+\end{thebibliography}
+
+\end{document}
