@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{The Tree Divisibility Conjecture}
+\author{Luc Gillibert, Claude Opus 5.5}
+\date{29/11/2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+All graphs are finite, simple and connected. A graph is
+\emph{vertex-transitive} if its automorphism group acts transitively on
+its vertices. We write $\tau(G)$ for the number of spanning trees of $G$
+and $v_p$ for the $p$-adic valuation. Symmetry forces the number of
+vertices into $\tau(G)$, up to a single factor~$2$.
+
+\begin{proposition}\label{prop:easy}
+Let $G$ be a vertex-transitive graph on $n$ vertices. Then
+$p^{v_p(n)}$ divides $\tau(G)$ for every odd prime $p$, and
+$2^{v_2(n)-1}$ divides $\tau(G)$. In particular $n$ divides $2\tau(G)$.
+\end{proposition}
+
+\begin{proof}
+Let $A=\operatorname{Aut}(G)$, let $p$ be a prime, $a=v_p(n)$, and let $P$
+be a Sylow $p$-subgroup of~$A$. Since $|A:A_v|=n$, every $P$-orbit on
+vertices has length $|P:P\cap A_v|\ge|A|_p/|A_v|_p=p^a$, and this length is
+a power of~$p$. Now let $P$ act on spanning trees. Every tree has a
+centre, a vertex or an edge, fixed by all its automorphisms. If $g\in P$
+fixes $T$ and the centre of $T$ is an edge $uv$, then $g$ fixes $u$ and
+$v$ when $p$ is odd, and $g^2$ does when $p=2$. Choosing $u$ as the
+centre or an end of it, the stabiliser $P_T$ is contained in $P_u$ for
+$p$ odd, and $P_T\cap P_u$ has index at most $2$ in $P_T$ for $p=2$. So
+every $P$-orbit of spanning trees has length divisible by $p^a$, or by
+$2^{a-1}$ when $p=2$.
+\end{proof}
+
+So only one factor $2$ is in question, and it is really lost for some
+graphs: the triangular prism has $n=6$ and $\tau=75$, $K_{3,3}$ has
+$\tau=81$ and the Heawood graph has $n=14$ and $\tau=3\cdot7^5$. In all
+these examples $n\equiv2\pmod 4$. We conjecture that this is necessary.
+
+\begin{conjecture}[Tree Divisibility]
+Let $G$ be a connected vertex-transitive graph on $n$ vertices. Then
+\[
+  \boxed{4\mid n\ \Longrightarrow\ n\mid\tau(G).}
+\]
+\end{conjecture}
+
+By Proposition~\ref{prop:easy}, an equivalent form is: \emph{$n$ divides
+$\tau(G)$, or $\tau(G)$ is odd.} Indeed for $n\equiv2\pmod4$ we have
+$n\mid\tau(G)$ exactly when $\tau(G)$ is even, and for $4\mid n$ the number
+$\tau(G)$ is even. An odd $\tau(G)$ with $n$ even forces the degree to be
+odd: for even degree, $L\equiv A\pmod2$ for the Laplacian $L$ and the
+adjacency matrix $A$, and $A$ is alternating over $\F_2$, so it has even
+rank; then $L\bmod2$ has corank at least $2$ and every cofactor of $L$,
+that is $\tau(G)$, is even. So the conjecture implies that
+\emph{$n$ divides $\tau(G)$ for every vertex-transitive graph of even
+degree.}
+
+\paragraph{Examples.}
+The exceptions with $n\equiv2\pmod4$ are frequent among cubic graphs:
+every prism $C_m\times K_2$ and every M\"obius ladder $M_{2m}$ with $m$
+odd and $m\le11$ has an odd number of spanning trees, e.g.\
+$\tau(C_5\times K_2)=5\cdot19^2$ and $\tau(M_{10})=3\cdot5\cdot11^2$; the
+Petersen graph, with $\tau=2^4\,5^3$, is not an exception. When $4\mid n$
+the conjecture is sharp, $n$ cannot be replaced by $2n$:
+$\tau(M_8)=2^3\,7^2$, $\tau(M_{16})=2^4\,97^2$,
+$\tau(C_6\times K_2)=2^2\,3^4\,5^2$ and
+$\tau(C_{10}\times K_2)=2^2\,3\cdot5\cdot11^2\,19^2$. Other values:
+$\tau(Q_3)=2^7\,3$, the truncated tetrahedron $2^4\,3\,5^3$, the
+dodecahedron $2^9\,3^4\,5^3$, the Desargues graph $2^{14}\,3\,5^3$, the
+Coxeter graph $2^{18}\,7^5$ ($n=28$), and the $\mathrm{PSL}(2,8)$ graph
+on $28$ vertices that refutes the Equal Halves
+Conjecture~\cite{EH}, $2^{25}\,7^8\,13^9$.
+
+\paragraph{Where the factor $2$ can be lost.}
+In the proof of Proposition~\ref{prop:easy} for $p=2$, an orbit of
+length $2^{a-1}$ only comes from a tree $T$ whose central edge $uv$ is
+reversed by an element of $P_T$. If $G=\operatorname{Cay}(H,S)$ and $S$
+contains no involution, the regular action of $H$ fixes no spanning
+tree, so $n\mid\tau(G)$ directly. The conjecture is therefore about
+graphs with edge-reversing symmetries: Cayley graphs whose connection
+set contains involutions, and non-Cayley graphs such as the Petersen,
+Coxeter and Desargues graphs. It asserts that when $4\mid n$ the short
+orbits always come in even number. For a fixed-point-free involution
+$g$ of a $k$-regular graph, exactly $f\cdot\tau(G/\langle g\rangle)$
+spanning trees are fixed by $g$, where $f$ is the number of edges
+$\{u,gu\}$ and the quotient is taken as a multigraph without loops. So
+$\tau(G)\equiv f\,\tau(G/\langle g\rangle)\pmod2$, and counting degrees
+in the quotient gives $f\equiv kn/2\pmod2$. For the prism and the
+involution exchanging its two triangles, $f=3$ and the quotient is
+$K_3$, so $\tau$ is odd.
+
+\begin{theorem}
+Let $G=\operatorname{Cay}(H,S)$ be a connected Cayley graph of an abelian
+group $H$ of order $n$. Then $n\mid\tau(G)$, unless $n\equiv2\pmod4$ and
+$|S|$ is odd. In particular the conjecture holds for Cayley graphs of
+abelian groups.
+\end{theorem}
+
+\begin{proof}
+Write $H$ additively, $n=2^em$ with $m$ odd, and let $r$ be the rank of
+the Sylow $2$-subgroup $H_2$. By Proposition~\ref{prop:easy} we must show
+$v_2(\tau)\ge e$. The Laplacian eigenvalues are
+$f(\chi)=\sum_{s\in S}(1-\chi(s))$ for the characters $\chi$ of
+$H$~\cite{GR}, and
+$n\tau=\prod_{\chi\ne1}f(\chi)$. Extend $v_2$ to
+$\overline{\mathbb{Q}}$; every $f(\chi)$ is an algebraic integer, so we
+may keep only the $\chi\ne1$ of $2$-power order. There are $c_j$ of order
+$2^j$, where $c_j$ is the number of elements of order $2^j$ in $H_2$.
+
+If $\chi$ has order $2$ then $f(\chi)=2N_\chi$, where
+$N_\chi=|\{s\in S:\chi(s)=-1\}|\ge1$ since $S$ generates. If $\chi$ has
+order $2^j\ge4$, split $S$ into pairs $\{s,-s\}$ with $s\ne-s$ and
+involutions. A pair contributes $(1-\zeta)(1-\bar\zeta)$ with
+$\zeta=\chi(s)$, of valuation at least $2/2^{j-1}$, and an involution
+contributes $0$ or $2$. So $v_2(f(\chi))\ge2/\varphi(2^j)$, and
+\[
+  v_2(n\tau)\ \ge\ c_1+\sum_{\chi^2=1\ne\chi}v_2(N_\chi)
+  +2\sum_{j\ge2}\frac{c_j}{\varphi(2^j)}.
+\]
+Let $d_j$ be the number of cyclic factors of $H_2$ of order at least
+$2^j$, so $d_1=r$ and $\sum_jd_j=e$. For $j\ge2$,
+$c_j=|H_2[2^{j-1}]|\,(2^{d_j}-1)\ge2^{j-1}d_j$, so the last sum is at
+least $2(e-r)$, and with $c_1=2^r-1$,
+\[
+  v_2(n\tau)\ \ge\ 2e+(2^r-1-2r)+\sum_{\chi^2=1\ne\chi}v_2(N_\chi).
+\]
+If $r=0$ then $e=0$. If $r\ge3$ then $2^r-1-2r\ge1$. If $r=2$, the three characters of order
+$2$ satisfy $\chi_3=\chi_1\chi_2$ and $N_{\chi_3}\equiv
+N_{\chi_1}+N_{\chi_2}\pmod2$, so one $N_\chi$ is even. If $r=1$, let
+$\chi_0$ be the character of order $2$ and $t$ the unique involution of
+$H$. For $e\ge2$, $t$ lies in $\ker\chi_0=2H$, so $\{s\in
+S:\chi_0(s)=-1\}$ is a union of pairs $\{s,-s\}$ and $N_{\chi_0}$ is even.
+For $e=1$, $t\notin\ker\chi_0$ and $N_{\chi_0}\equiv|S|\pmod2$. In every
+case except $e=1$ with $|S|$ odd, $v_2(n\tau)\ge2e$, that is
+$v_2(\tau)\ge e$.
+\end{proof}
+
+The exception is real: the prism is $\operatorname{Cay}(\Z/6,\{\pm2,3\})$
+and $K_{3,3}=\operatorname{Cay}(\Z/6,\{\pm1,3\})$. For circulant graphs,
+closed formulas show that $\tau$ is divisible by $n$ for even
+degree~\cite{ZYG} and by $n/2$ for odd degree~\cite{MM}. We found no
+statement of the conjecture, nor of Proposition~\ref{prop:easy}, in the
+literature, although the proposition is presumably folklore.
+
+\paragraph{Computational evidence.}
+For each graph we computed $\tau(G)$ modulo $p^{v_p(n)+1}$ for every
+prime $p\mid n$, by elimination over $\Z/p^a$ (checked against exact
+determinants for $n\le40$). We tested $146{,}424$ vertex-transitive
+graphs, $108{,}726$ of them with $4\mid n$, and found no counterexample:
+\begin{itemize}\itemsep0pt
+\item $125{,}431$ Cayley graphs, at least $39{,}000$ of them pairwise
+  non-isomorphic: every Cayley graph on every group of order at most
+  $15$, and random connection sets on $213$ group presentations of order
+  up to~$81$;
+\item $10{,}694$ Cayley graphs of odd degree, whose connection sets
+  contain involutions, on $93$ groups of order divisible by $4$ and up
+  to $128$: cyclic, dihedral, dicyclic and metacyclic groups, $S_4\times
+  \Z/2$, $S_4\times\Z/4$, $A_5\times\Z/2$, $S_5$, $\mathrm{SL}(2,5)$,
+  $\mathrm{GL}(2,3)$, $Q_8\times(\Z/2)^2$, $D_4\times D_4$ and
+  $Q_8\times Q_8$;
+\item $9{,}574$ orbital graphs of $S_n$ on $k$-sets and on ordered pairs,
+  and of $\mathrm{PSL}(2,q)$ and $\mathrm{PGL}(2,q)$, $q\le19$, on pairs,
+  triples and conjugate pairs of points of the projective line, with
+  their line graphs;
+\item the vertex-transitive generalised Petersen graphs $GP(n,k)$ with
+  $n\le200$, $48$ of them non-Cayley; truncations and line graphs of ten
+  arc-transitive cubic graphs; and $319$ products.
+\end{itemize}
+The conjecture is often sharp: $v_2(\tau)=v_2(n)$ for $8{,}957$ of the
+graphs with $4\mid n$. Among them are ten non-Cayley generalised
+Petersen graphs, from $GP(26,5)$ and $GP(34,13)$ up to $GP(194,75)$,
+with $v_2(\tau)=v_2(n)=2$. We have not
+checked the census of all vertex-transitive graphs of small order.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{EH} L.~Gillibert, The Equal Halves Conjecture, and Claude Opus 5.5,
+  A counterexample to the Equal Halves Conjecture,
+  \texttt{github.com/Gillibert/ConjecturesGillibert} (2026).
+\bibitem{GR} C.~Godsil, G.~Royle, \emph{Algebraic Graph Theory},
+  Springer (2001).
+\bibitem{MM} A.~D.~Mednykh, I.~A.~Mednykh, The number of spanning trees in
+  circulant graphs, its arithmetic properties and asymptotic,
+  arXiv:1711.00175.
+\bibitem{ZYG} Y.~Zhang, X.~Yong, M.~J.~Golin, The number of spanning
+  trees in circulant graphs, \emph{Discrete Math.} 223 (2000) 337--350.
+\end{thebibliography}
+
+\end{document}
