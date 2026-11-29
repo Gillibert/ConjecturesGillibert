@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{A Lov\'asz Conjecture for $G$-graphs}
+\author{Luc Gillibert, Claude Opus 5.5}
+\date{29/11/2026}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+Lov\'asz asked in 1969 whether every finite connected vertex-transitive
+graph has a Hamiltonian path~\cite{L}. The question is still open, even
+for Cayley graphs. Only four connected vertex-transitive graphs on at
+least three vertices are known to have no Hamiltonian cycle: the
+Petersen graph, the Coxeter graph, and the graphs obtained from them by
+replacing each vertex with a triangle~\cite{GR}. We propose the
+question for a smaller family of graphs built from groups, the
+$G$-graphs of Bretto, Faisant and Gillibert~\cite{BF05,BFG07}.
+
+\begin{definition}
+Let $G$ be a finite group and $S$ a nonempty set of elements of $G$. For
+$s\in S$, the left translation $x\mapsto sx$ splits $G$ into the cycles
+$(s)x=(x,sx,\dots,s^{o(s)-1}x)$, whose supports are the right cosets
+$\langle s\rangle x$. The \emph{$G$-graph} $\Phi(G,S)$ has the vertex
+set $\bigsqcup_{s\in S}V_s$, where $V_s$ is the set of cycles of $s$, and
+$|\langle s\rangle x\cap\langle t\rangle y|$ edges between $(s)x$ and
+$(t)y$ for $s\ne t$. (The original definition also puts $o(s)$ loops at
+each vertex of $V_s$.) We write $\widetilde\Phi(G,S)$ for the underlying
+simple graph.
+\end{definition}
+
+The graph $\Phi(G,S)$ is $|S|$-partite with parts $V_s$ of size
+$|G|/o(s)$, it is connected if and only if $S$ generates $G$, and $G$
+acts on it by right multiplication, $(s)x\mapsto(s)xg$, transitively on
+each part~\cite{BF05}. Multiple edges play no role in what follows: we
+call a $G$-graph vertex-transitive, or Hamiltonian, when
+$\widetilde\Phi(G,S)$ is. Since $G$ is already transitive on each part,
+vertex-transitivity only needs automorphisms that move the parts onto
+each other, as in Lemma~\ref{lem:vt} below.
+
+\begin{conjecture}
+Every connected vertex-transitive $G$-graph has a Hamiltonian path.
+\end{conjecture}
+
+This is the case of $G$-graphs in Lov\'asz's conjecture, so it is
+weaker; it may be easier, because a $G$-graph carries a group and a
+rigid local structure. Vertex-transitivity cannot be dropped:
+$\widetilde\Phi(\Z/m\times\Z/n,\{(1,0),(0,1)\})$ is the complete
+bipartite graph $K_{m,n}$, which has a Hamiltonian path only when
+$|m-n|\le1$~\cite{B08}, and for $S=\{a,b\}$ a Hamiltonian path forces
+$|G|/o(a)$ and $|G|/o(b)$ to differ by at most one~\cite{DM18}. The
+Hamiltonicity of $G$-graphs has been determined for several groups and
+generating sets~\cite{B08,BF11,DM18}, but not for vertex-transitive
+$G$-graphs as a class.
+
+\paragraph{Colour cliques.}
+For $g\in G$ the vertices $(s)g$, $s\in S$, are pairwise adjacent, since
+$g$ lies in all of their supports; these \emph{colour cliques} cover
+every edge~\cite{EMT}. Consequently the neighbours of $(s)x$ in $V_t$
+are the vertices $(t)g$ with $g\in\langle s\rangle x$, and a $G$-graph
+with $|S|\ge3$ contains a triangle.
+
+\begin{proposition}
+None of the four known connected vertex-transitive graphs on at least
+three vertices without a Hamiltonian cycle is a $G$-graph.
+\end{proposition}
+
+\begin{proof}
+A $G$-graph without triangles has $|S|\le2$ and is bipartite. The
+Petersen and Coxeter graphs are triangle-free and not bipartite. Let
+$T$ be one of their truncations; it is cubic, every vertex lies in
+exactly one triangle, and $T$ contains no $K_4$. If $T=\widetilde
+\Phi(G,S)$, then $|S|\le3$ because of the colour cliques, and
+$|S|\ge3$ because $T$ is not bipartite. Let $v=(s)x$ and
+$S=\{s,t,u\}$. Each $g\in\langle s\rangle x$ gives a triangle
+$\{v,(t)g,(u)g\}$, and $v$ lies in only one triangle, so all these
+$(t)g$ coincide. Then $v$ has a single neighbour in $V_t$, and likewise
+in $V_u$, so it has degree $2$, a contradiction.
+\end{proof}
+
+So no known example rules out a stronger statement, which our
+computations support ($K_2=\widetilde\Phi(\Z/3,\{1,2\})$ explains the
+three vertices):
+
+\begin{question}
+Does every connected vertex-transitive $G$-graph on at least three
+vertices have a Hamiltonian cycle?
+\end{question}
+
+\begin{lemma}\label{lem:vt}
+If a group $A$ of automorphisms of $G$ preserves $S$ and acts
+transitively on it, then $\widetilde\Phi(G,S)$ is vertex-transitive.
+\end{lemma}
+
+\begin{proof}
+An automorphism $\alpha$ with $\alpha(S)=S$ maps $\langle s\rangle x$ to
+$\langle\alpha(s)\rangle\alpha(x)$ and preserves intersections, so
+$(s)x\mapsto(\alpha(s))\alpha(x)$ is a graph automorphism sending $V_s$
+to $V_{\alpha(s)}$. Together with the right multiplications, which are
+transitive on each part, these automorphisms are transitive on all
+vertices.
+\end{proof}
+
+For example $S=\{s,s^h\}$ with $h$ an involution, or $S=\{a,ua\}$ in
+$\Z/n$ with $u^2\equiv1$, give vertex-transitive $G$-graphs.
+
+\paragraph{Computational evidence.}
+We built $4.6$ million $G$-graphs $\widetilde\Phi(G,S)$:
+\begin{itemize}\itemsep0pt
+\item every set $S$ of two elements, and random sets of three, four and
+  five elements, in $341$ groups of order at most $64$;
+\item orbits $S$ of random automorphisms, inner and outer, of groups of
+  order at most $200$, and the orbits $\{a,ua,u^2a,\dots\}$ in $\Z/n$ for
+  $n\le1000$;
+\item orbits of conjugation by elements of order at most $6$ in $93$
+  permutation groups, among them $\mathrm{PSL}(2,q)$ for $q\le49$, $S_n$
+  and $A_n$ for $5\le n\le7$, $A_8$, $\mathrm{PSL}(3,3)$,
+  $\mathrm{PSL}(4,2)$, $\mathrm{PSp}(4,3)$ and $M_{11}$.
+\end{itemize}
+Up to an isomorphism invariant this gave $28{,}305$ connected
+$G$-graphs, of which $1{,}001$ are vertex-transitive, with up to
+$5{,}000$ vertices and $2\le|S|\le7$. Every one of them has a
+Hamiltonian cycle, except $K_2$. Vertex-transitivity was decided by an
+automorphism search or follows from Lemma~\ref{lem:vt}; the cycles were
+found by P\'osa's rotation--extension heuristic or by depth-first
+search, and checked. The $157$ regular $G$-graphs that are not
+vertex-transitive also have Hamiltonian cycles, so regularity might be
+enough.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{B08} C.~M.~Bauer, C.~K.~Johnson, A.~M.~Rodriguez, B.~D.~Temple,
+  J.~R.~Daniel, Paths and circuits in $G$-graphs, \emph{Involve} 1 (2008)
+  135--144.
+\bibitem{BF05} A.~Bretto, A.~Faisant, Another way for associating a
+  graph to a group, \emph{Math. Slovaca} 55 (2005) 1--8.
+\bibitem{BF11} A.~Bretto, A.~Faisant, Cayley graphs and $G$-graphs: some
+  applications, \emph{J. Symbolic Comput.} 46 (2011) 1403--1412.
+\bibitem{BFG07} A.~Bretto, A.~Faisant, L.~Gillibert, $G$-graphs: a new
+  representation of groups, \emph{J. Symbolic Comput.} 42 (2007)
+  549--560.
+\bibitem{DM18} M.~R.~Darafsheh, S.~Madady Moghadam, On $G$-graphs of
+  certain finite groups, \emph{Involve} 11 (2018) 463--476.
+\bibitem{EMT} D.~Ellison, R.~Marinescu-Ghemeci, C.~Tanasescu, $G$-graphs
+  characterisation and incidence graphs, arXiv:1405.3102.
+\bibitem{GR} C.~Godsil, G.~Royle, \emph{Algebraic Graph Theory},
+  Springer (2001).
+\bibitem{L} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures
+  and their Applications}, Gordon and Breach, New York (1970).
+\end{thebibliography}
+
+\end{document}
